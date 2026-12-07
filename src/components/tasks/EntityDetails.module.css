@@ -1,0 +1,174 @@
+/* frontend/src/components/tasks/EntityDetails.module.css */
+/* Uses your existing colour variables; the values after the commas are fallbacks. */
+
+.wrap {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  min-width: 0;
+}
+
+/* ---- Facts: one small card per field ---- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.fact {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  background: var(--white, #fff);
+  border: 1px solid var(--blue-100, #dbeafe);
+  border-radius: 0.9rem;
+}
+
+.fact dt {
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.fact dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--blue-900, #0f2a6b);
+  overflow-wrap: anywhere;
+}
+
+/* Amounts of money are what an approver looks at first, so they get more weight. */
+.factMoney dd {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+/* ---- Table ---- */
+.section {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue-900, #0f2a6b);
+}
+
+.count {
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue-700, #1d4ed8);
+  background: var(--blue-50, #eff6ff);
+  border: 1px solid var(--blue-100, #dbeafe);
+  border-radius: 999px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  background: var(--white, #fff);
+  border: 1px solid var(--blue-100, #dbeafe);
+  border-radius: 0.9rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 30rem; /* below this the wrapper scrolls sideways instead of squashing columns */
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table th {
+  padding: 0.65rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blue-700, #1d4ed8);
+  background: var(--blue-50, #eff6ff);
+  border-bottom: 1px solid var(--blue-100, #dbeafe);
+}
+
+.table td {
+  padding: 0.7rem 1rem;
+  color: #1e293b;
+  border-bottom: 1px solid #eef2f7;
+  vertical-align: top;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover td {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+/* Numbers line up on the right, with digits of equal width. */
+.table .num,
+.table th.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.positive {
+  font-weight: 600;
+  color: #15803d;
+}
+
+.negative {
+  font-weight: 600;
+  color: var(--red-700, #b91c1c);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Read by screen readers only (the table's caption). */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .fact {
+    padding: 0.75rem 0.9rem;
+  }
+  .table th,
+  .table td {
+    padding: 0.6rem 0.75rem;
+  }
+}

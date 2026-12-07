@@ -1,0 +1,59 @@
+/* frontend/src/components/notifications/notifications.css */
+.bell { position: relative; display: inline-block; }
+.bell-button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 50%; border: 2px solid #1d4ed8; background: #fff;
+  color: #1d4ed8; cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+}
+.bell-button:hover { background: #eff6ff; transform: scale(1.06); }
+.bell-button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+.bell-icon { width: 26px; height: 26px; }
+.bell-badge {
+  position: absolute; top: -6px; right: -6px; min-width: 26px; height: 26px; padding: 0 6px;
+  border-radius: 13px; background: #dc2626; color: #fff; font-size: 0.95rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
+}
+.bell-panel {
+  position: absolute; right: 0; top: 62px; width: 400px; max-width: calc(100vw - 24px); z-index: 60;
+  background: #fff; border: 2px solid #1d4ed8; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  overflow: hidden;
+}
+.bell-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; background: #eff6ff; }
+.bell-head h2 { margin: 0; font-size: 1.25rem; }
+.bell-list { list-style: none; margin: 0; padding: 0; max-height: 60vh; overflow-y: auto; }
+.note-item {
+  display: block; width: 100%; text-align: left; background: #fff; border: 0; border-top: 1px solid #e5e7eb;
+  padding: 14px 16px; font: inherit; font-size: 1.1rem; line-height: 1.4; color: #111827; cursor: pointer;
+  min-height: 56px; transition: background 0.15s ease;
+}
+.note-item:hover { background: #eff6ff; }
+.note-item.is-unread { background: #fef2f2; border-left: 6px solid #dc2626; font-weight: 600; }
+.note-item.is-unread:hover { background: #fee2e2; }
+.note-time { display: block; margin-top: 4px; font-size: 0.95rem; font-weight: 400; color: #4b5563; }
+.bell-empty { padding: 20px 16px; font-size: 1.1rem; color: #374151; margin: 0; }
+.bell-foot { padding: 12px 16px; border-top: 1px solid #e5e7eb; text-align: center; }
+.bell-foot a, .link-button { color: #1d4ed8; font-weight: 700; font-size: 1.1rem; text-decoration: underline; background: none; border: 0; cursor: pointer; padding: 8px; font-family: inherit; }
+.note-page-tools { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; }
+.note-page-tools button { min-height: 52px; padding: 0 20px; font-size: 1.1rem; font-weight: 700; border-radius: 12px; border: 2px solid #1d4ed8; background: #fff; color: #1d4ed8; cursor: pointer; }
+.note-page-tools button[aria-pressed="true"] { background: #1d4ed8; color: #fff; }
+.note-page-tools button:hover { transform: translateY(-1px); }
+.note-page-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.note-page-list .note-item { border: 2px solid #e5e7eb; border-radius: 14px; }
+.note-page-list .note-item.is-unread { border-color: #dc2626; }
+
+/* Phones: the list opens as a sheet across the bottom of the screen. */
+@media (max-width: 640px) {
+  .bell-panel { position: fixed; left: 8px; right: 8px; top: auto; bottom: 76px; width: auto; max-width: none; }
+  .bell-list { max-height: 55vh; }
+}
+@media (hover: none) {
+  .bell-button:hover, .note-item:hover { background: inherit; transform: none; }
+  .note-item.is-unread:hover { background: #fef2f2; }
+}
+
+/* Smaller bell on phones so the title and "My account" still fit on one row */
+@media (max-width: 700px) {
+  .bell-button { width: 46px; height: 46px; }
+  .bell-icon { width: 24px; height: 24px; }
+  .bell-panel { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
